@@ -148,8 +148,23 @@ setInterval(refreshStatus, 10000);
 """
 
 
+def ensure_connection(timeout=15):
+    """Stabilisce la connessione TCP con il proiettore, se necessario."""
+    try:
+        subprocess.run(
+            [ADB, "connect", TARGET],
+            capture_output=True,
+            text=True,
+            timeout=timeout,
+        )
+    except (OSError, subprocess.TimeoutExpired):
+        pass
+
+
 def adb(args, timeout=15):
     """Esegue un comando adb sul dispositivo configurato."""
+    if args and args[0] != "connect":
+        ensure_connection(timeout)
     try:
         proc = subprocess.run(
             [ADB, "-s", TARGET, *args],
@@ -175,6 +190,7 @@ def send_keys(names):
 
 def screenshot():
     """Restituisce (ok, PNG bytes) o (False, messaggio di errore)."""
+    ensure_connection()
     try:
         proc = subprocess.run(
             [ADB, "-s", TARGET, "exec-out", "screencap", "-p"],
@@ -276,6 +292,7 @@ class Handler(BaseHTTPRequestHandler):
 
 
 if __name__ == "__main__":
+    ensure_connection()
     server = ThreadingHTTPServer(("0.0.0.0", LISTEN_PORT), Handler)
     print(
         "MagCubic Remote in ascolto su 0.0.0.0:%d -> %s" % (LISTEN_PORT, TARGET),
