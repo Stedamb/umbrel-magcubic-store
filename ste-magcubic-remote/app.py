@@ -32,6 +32,8 @@ KEYCODES = {
 ACTIONS = {"hdmi": ["right"] * 6 + ["ok"]}
 ACTIONS.update({name: [name] for name in KEYCODES})
 
+APPS = {"jellyfin": "org.jellyfin.androidtv"}
+
 PAGE = r"""<!doctype html>
 <html lang="it">
 <head>
@@ -118,6 +120,11 @@ for (const [label, name, cls] of buttons) {
   b.onclick = () => api("/api/action/" + encodeURIComponent(name), {method: "POST"});
   grid.appendChild(b);
 }
+
+const jellyfin = document.createElement("button");
+jellyfin.textContent = "Jellyfin";
+jellyfin.onclick = () => api("/api/app/jellyfin", {method: "POST"});
+grid.appendChild(jellyfin);
 
 const shot = document.createElement("a");
 shot.className = "button";
@@ -264,6 +271,20 @@ class Handler(BaseHTTPRequestHandler):
             name = unquote(path[len("/api/key/"):])
         elif path.startswith("/api/action/"):
             name = unquote(path[len("/api/action/"):])
+        elif path.startswith("/api/app/"):
+            name = unquote(path[len("/api/app/"):])
+            if name not in APPS:
+                self._json(400, {"error": "app non consentita"})
+                return
+            ok, out = adb([
+                "shell",
+                "monkey -p %s -c android.intent.category.LAUNCHER 1" % APPS[name],
+            ])
+            self._json(200 if ok else 502, {
+                "ok": ok,
+                "message": "%s avviata" % name if ok else out,
+            })
+            return
         else:
             self._json(404, {"error": "non trovato"})
             return

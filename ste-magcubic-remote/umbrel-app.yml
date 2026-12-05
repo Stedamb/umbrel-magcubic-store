@@ -4,7 +4,7 @@ name: MagCubic Remote
 tagline: Telecomando web per il proiettore MagCubic
 icon: https://raw.githubusercontent.com/Stedamb/umbrel-magcubic-store/master/ste-magcubic-remote/icon.svg
 category: automation
-version: "1.0.2"
+version: "1.0.3"
 port: 5187
 description: >-
   Controlla il proiettore MagCubic dal browser o dalla dashboard di umbrelOS.
@@ -22,7 +22,7 @@ repo: https://github.com/Stedamb/umbrel-magcubic-store
 support: https://github.com/Stedamb/umbrel-magcubic-store/issues
 gallery: []
 releaseNotes: >-
-  Aggiunta diagnostica sulla connessione ADB.
+  Aggiunto pulsante per avviare Jellyfin.
 dependencies: []
 path: ""
 defaultUsername: ""
