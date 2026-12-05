@@ -207,13 +207,19 @@ def screenshot():
 
 def status():
     """Stato della connessione ADB."""
+    _, connect_out = adb(["connect", TARGET])
     ok, out = adb(["devices"])
     connected = False
     for line in out.splitlines():
         fields = line.split("\t")
         if len(fields) == 2 and fields[0] == TARGET:
             connected = fields[1] == "device"
-    return {"target": TARGET, "connected": connected, "adb": out}
+    return {
+        "target": TARGET,
+        "connected": connected,
+        "adb": out,
+        "connect": connect_out,
+    }
 
 
 class Handler(BaseHTTPRequestHandler):
