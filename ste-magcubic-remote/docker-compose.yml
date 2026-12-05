@@ -1,0 +1,27 @@
+version: "3.7"
+
+services:
+  app_proxy:
+    environment:
+      APP_HOST: ste-magcubic-remote_app_1
+      APP_PORT: 8000
+
+  app:
+    image: python:3.12-alpine
+    init: true
+    restart: on-failure
+    command:
+      - sh
+      - -c
+      - |
+        apk add --no-cache android-tools ca-certificates wget
+        wget -q -O /app.py https://raw.githubusercontent.com/Stedamb/umbrel-magcubic-store/master/ste-magcubic-remote/app.py
+        exec python3 /app.py
+    environment:
+      ADB_TARGET: 192.168.178.163:5555
+      LISTEN_PORT: "8000"
+    volumes:
+      - ${APP_DATA_DIR}/adb:/root/.android
+    networks:
+      default:
+        ipv4_address: $APP_STE_MAGCUBIC_REMOTE_IP

@@ -1,0 +1,29 @@
+manifestVersion: 1
+id: ste-magcubic-remote
+name: MagCubic Remote
+tagline: Telecomando web per il proiettore MagCubic
+icon: https://raw.githubusercontent.com/Stedamb/umbrel-magcubic-store/master/ste-magcubic-remote/icon.svg
+category: automation
+version: "1.0.0"
+port: 5187
+description: >-
+  Controlla il proiettore MagCubic dal browser o dalla dashboard di umbrelOS.
+
+
+  Pulsanti per HDMI, frecce direzionali, OK, back, menu, volume, screenshot e reboot.
+
+
+  Usa ADB over Wi-Fi sulla LAN: non serve root sul proiettore.
+developer: ste
+website: https://github.com/Stedamb/umbrel-magcubic-store
+submitter: ste
+submission: https://github.com/Stedamb/umbrel-magcubic-store
+repo: https://github.com/Stedamb/umbrel-magcubic-store
+support: https://github.com/Stedamb/umbrel-magcubic-store/issues
+gallery: []
+releaseNotes: >-
+  Prima versione: telecomando via keyevent, screenshot e stato connessione.
+dependencies: []
+path: ""
+defaultUsername: ""
+defaultPassword: ""
